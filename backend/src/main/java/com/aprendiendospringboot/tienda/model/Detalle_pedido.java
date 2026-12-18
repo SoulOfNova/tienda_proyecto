@@ -1,4 +1,4 @@
-package com.aprendiendospringboot.tienda;
+package com.aprendiendospringboot.tienda.model;
 
 import java.math.BigDecimal;
 
@@ -25,7 +25,7 @@ INDICE DE CODIGO
 /*<-- Clase Producto -->*/
 @Entity
 @Table(name = "detalle_pedidos")
-public class Detalle_pedidos {
+public class Detalle_pedido {
 
     /*<-- Conexiones con Tabla SQL -->*/
     @Id
@@ -34,29 +34,29 @@ public class Detalle_pedidos {
 
     @ManyToOne
     @JoinColumn(name = "id_pedidos", nullable = true)
-    private Pedidos idPedidos;
+    private Pedido idPedidos;
     
     @ManyToOne
     @JoinColumn(name = "id_productos", nullable = true)
-    private Pedidos idProductos;
+    private Producto idProductos;
 
     @Column(name = "unidades", nullable = false)
-    private Integer Unidades;
+    private Integer unidades;
 
     @Column(name = "precio_unidad", precision = 10, scale = 2, nullable = false)
     private BigDecimal precioUnidad;
 
     /*<-- Constructor Vacio obligatorio para JPA -->*/
-    public Detalle_pedidos(){
+    public Detalle_pedido(){
     }
 
     /*<-- Constructor con parametros -->*/
-    public Detalle_pedidos(Integer idDetallePedidos, Pedidos idPedidos, Pedidos idProductos, Integer unidades,
+    public Detalle_pedido(Integer idDetallePedidos, Pedido idPedidos, Producto idProductos, Integer unidades,
             BigDecimal precioUnidad) {
         this.idDetallePedidos = idDetallePedidos;
         this.idPedidos = idPedidos;
         this.idProductos = idProductos;
-        Unidades = unidades;
+        this.unidades = unidades;
         this.precioUnidad = precioUnidad;
     }
 
@@ -64,14 +64,14 @@ public class Detalle_pedidos {
     public Integer getIdDetallePedidos() { return idDetallePedidos; }
     public void setIdDetallePedidos(Integer idDetallePedidos) { this.idDetallePedidos = idDetallePedidos; }
 
-    public Pedidos getIdPedidos() { return idPedidos; }
-    public void setIdPedidos(Pedidos idPedidos) { this.idPedidos = idPedidos; }
+    public Pedido getIdPedidos() { return idPedidos; }
+    public void setIdPedidos(Pedido idPedidos) { this.idPedidos = idPedidos; }
 
-    public Pedidos getIdProductos() { return idProductos; }
-    public void setIdProductos(Pedidos idProductos) { this.idProductos = idProductos; }
+    public Producto getIdProductos() { return idProductos; }
+    public void setIdProductos(Producto idProductos) { this.idProductos = idProductos; }
 
-    public Integer getUnidades() { return Unidades; }
-    public void setUnidades(Integer unidades) { Unidades = unidades; }
+    public Integer getUnidades() { return unidades; }
+    public void setUnidades(Integer unidades) { this.unidades = unidades; }
 
     public BigDecimal getPrecioUnidad() { return precioUnidad; }
     public void setPrecioUnidad(BigDecimal precioUnidad) { this.precioUnidad = precioUnidad; }

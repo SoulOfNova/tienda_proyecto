@@ -1,4 +1,4 @@
-package com.aprendiendospringboot.tienda;
+package com.aprendiendospringboot.tienda.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

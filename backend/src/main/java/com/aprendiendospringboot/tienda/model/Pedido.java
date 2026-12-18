@@ -1,4 +1,4 @@
-package com.aprendiendospringboot.tienda;
+package com.aprendiendospringboot.tienda.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,7 +25,7 @@ INDICE DE CODIGO
 /*<-- Clase Producto -->*/
 @Entity
 @Table(name ="pedidos")
-public class Pedidos {
+public class Pedido {
 
     /*<-- Conexiones con Tabla SQL -->*/
     @Id
@@ -49,11 +49,11 @@ public class Pedidos {
     private BigDecimal total;
 
     /*<-- Constructor Vacio obligatorio para JPA -->*/
-    public Pedidos(){
+    public Pedido(){
     }
 
     /*<-- Constructor con parametros -->*/
-    public Pedidos(Integer idPedidos, Usuario idUsuarios, String metodoPago, LocalDateTime fecha, String estadoPago,
+    public Pedido(Integer idPedidos, Usuario idUsuarios, String metodoPago, LocalDateTime fecha, String estadoPago,
             BigDecimal total) {
         this.idPedidos = idPedidos;
         this.idUsuarios = idUsuarios;

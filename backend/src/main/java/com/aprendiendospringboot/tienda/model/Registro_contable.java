@@ -1,4 +1,4 @@
-package com.aprendiendospringboot.tienda;
+package com.aprendiendospringboot.tienda.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,7 +25,7 @@ INDICE DE CODIGO
 /*<-- Clase Producto -->*/
 @Entity
 @Table(name = "registros_contables")
-public class Registros_contables {
+public class Registro_contable {
 
     /*<-- Conexiones con Tabla SQL -->*/
     @Id
@@ -34,7 +34,7 @@ public class Registros_contables {
 
     @ManyToOne
     @JoinColumn(name = "id_pedido", nullable = true)
-    private Pedidos idPedido;
+    private Pedido idPedido;
 
     @Column(name = "fecha", nullable = false)
     private LocalDateTime fecha;
@@ -49,11 +49,11 @@ public class Registros_contables {
     private String tipoMovimiento;
 
     /*<-- Constructor Vacio obligatorio para JPA -->*/
-    public Registros_contables(){
+    public Registro_contable(){
     }
 
     /*<-- Constructor con parametros -->*/
-    public Registros_contables(Integer idRegistrosContables, Pedidos idPedido, LocalDateTime fecha, BigDecimal monto,
+    public Registro_contable(Integer idRegistrosContables, Pedido idPedido, LocalDateTime fecha, BigDecimal monto,
             String concepto, String tipoMovimiento) {
         this.idRegistrosContables = idRegistrosContables;
         this.idPedido = idPedido;
@@ -67,8 +67,8 @@ public class Registros_contables {
     public Integer getIdRegistrosContables() { return idRegistrosContables; }
     public void setIdRegistrosContables(Integer idRegistrosContables) { this.idRegistrosContables = idRegistrosContables; }
 
-    public Pedidos getIdPedido() { return idPedido; }
-    public void setIdPedido(Pedidos idPedido) { this.idPedido = idPedido; }
+    public Pedido getIdPedido() { return idPedido; }
+    public void setIdPedido(Pedido idPedido) { this.idPedido = idPedido; }
 
     public LocalDateTime getFecha() { return fecha; }
     public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
