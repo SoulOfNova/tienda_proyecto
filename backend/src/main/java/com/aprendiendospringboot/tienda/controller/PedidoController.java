@@ -12,18 +12,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.aprendiendospringboot.tienda.dto.VentaRequest;
 import com.aprendiendospringboot.tienda.model.Pedido;
 import com.aprendiendospringboot.tienda.repository.PedidoRepository;
+import com.aprendiendospringboot.tienda.service.PedidoService;
 
 @RestController
 @RequestMapping("/api/pedidos")
 @CrossOrigin(origins = "http://localhost:4200")
 public class PedidoController {
 
+    private final PedidoService pedidoService;
     private final PedidoRepository pedidoRepository;
 
-    public PedidoController(PedidoRepository pedidoRepository) {
+
+    public PedidoController(PedidoRepository pedidoRepository, PedidoService pedidoService) {
         this.pedidoRepository = pedidoRepository;
+        this.pedidoService = pedidoService;
     }
 
     @GetMapping
@@ -34,6 +39,11 @@ public class PedidoController {
     @PostMapping
     public Pedido crearPedido(@RequestBody Pedido pedido) {
         return pedidoRepository.save(pedido);
+    }
+
+    @PostMapping("/venta")
+    public Pedido registrarVenta(@RequestBody VentaRequest request) {
+        return pedidoService.registrarVenta(request.getPedido(), request.getDetalle());
     }
 
     @DeleteMapping("/{id}")

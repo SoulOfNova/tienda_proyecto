@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -29,8 +31,9 @@ public class Detalle_pedido {
 
     /*<-- Conexiones con Tabla SQL -->*/
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_detalle_pedidos", nullable = false)
-    private Integer idDetallePedidos;
+    private Integer idDetallePedido;
 
     @ManyToOne
     @JoinColumn(name = "id_pedidos", nullable = true)
@@ -51,9 +54,9 @@ public class Detalle_pedido {
     }
 
     /*<-- Constructor con parametros -->*/
-    public Detalle_pedido(Integer idDetallePedidos, Pedido idPedidos, Producto idProductos, Integer unidades,
+    public Detalle_pedido(Integer idDetallePedido, Pedido idPedidos, Producto idProductos, Integer unidades,
             BigDecimal precioUnidad) {
-        this.idDetallePedidos = idDetallePedidos;
+        this.idDetallePedido = idDetallePedido;
         this.idPedidos = idPedidos;
         this.idProductos = idProductos;
         this.unidades = unidades;
@@ -61,8 +64,8 @@ public class Detalle_pedido {
     }
 
     /*<-- Getters y Setters -->*/
-    public Integer getIdDetallePedidos() { return idDetallePedidos; }
-    public void setIdDetallePedidos(Integer idDetallePedidos) { this.idDetallePedidos = idDetallePedidos; }
+    public Integer getIdDetallePedidos() { return idDetallePedido; }
+public void setIdDetallePedidos(Integer idDetallePedido) { this.idDetallePedido = idDetallePedido; }
 
     public Pedido getIdPedidos() { return idPedidos; }
     public void setIdPedidos(Pedido idPedidos) { this.idPedidos = idPedidos; }
