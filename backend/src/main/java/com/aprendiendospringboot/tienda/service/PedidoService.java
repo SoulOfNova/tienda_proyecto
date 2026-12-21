@@ -50,13 +50,16 @@ public class PedidoService {
         producto.setStockDisponible(producto.getStockDisponible() - detalle.getUnidades());
         productoRepository.save(producto);  
 
+        BigDecimal totalVenta = producto.getPrecio()
+                .multiply(BigDecimal.valueOf(detalle.getUnidades()));
+
+        pedido.setTotal(totalVenta);
         Pedido pedidoGuardado = pedidoRepository.save(pedido);
 
         detalle.setIdPedidos(pedidoGuardado);
         detalle.setIdProductos(producto);
+        detalle.setPrecioUnidad(producto.getPrecio());
         detalleRepository.save(detalle);
-    
-        BigDecimal totalVenta = detalle.getPrecioUnidad().multiply(BigDecimal.valueOf(detalle.getUnidades()));
 
         Movimiento_inventario movimiento = new Movimiento_inventario();
 
