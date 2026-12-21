@@ -10,10 +10,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.aprendiendospringboot.tienda.model.Producto;
 import com.aprendiendospringboot.tienda.repository.ProductoRepository;
+import com.aprendiendospringboot.tienda.service.ProductoService;
 
 @RestController
 @RequestMapping("/api/productos")
@@ -21,10 +23,12 @@ import com.aprendiendospringboot.tienda.repository.ProductoRepository;
 public class ProductoController {
 
     private final ProductoRepository productoRepository;
+    private final ProductoService productoService;
 
-    public ProductoController(ProductoRepository productoRepository) {
-        this.productoRepository = productoRepository;
-    }
+    public ProductoController(ProductoRepository productoRepository, ProductoService productoService) {
+    this.productoRepository = productoRepository;
+    this.productoService = productoService;
+}
 
     @GetMapping
     public List<Producto> listarProductos() {
@@ -39,6 +43,14 @@ public class ProductoController {
     @DeleteMapping("/{id}")
     public void eliminarProducto(@PathVariable Integer id) {
         productoRepository.deleteById(id);
+    }
+
+    @PostMapping("/{id}/entrada")
+    public Producto registrarEntrada(
+        @PathVariable Integer id,
+        @RequestParam Integer cantidad,
+        @RequestParam(defaultValue = "INGRESO") String motivo) {
+        return productoService.registrarEntrada(id, cantidad, motivo);
     }
 
     @PutMapping("/{id}")
