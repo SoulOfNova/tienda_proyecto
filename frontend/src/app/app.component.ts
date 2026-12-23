@@ -57,4 +57,18 @@ export class AppComponent implements OnInit {
       }
     });
   }
+
+  borrarProducto(id?: number):void{
+    if(!id || !confirm('¿Seguro que quieres eliminar este peluche?')) return;
+
+    this.productoService.eliminarProducto(id).subscribe({
+      next: () => {
+        this.cargarProductos();
+      },
+      error: (err) => {
+        alert('No se puede eliminar el producto por estar asociado a un pedido.')
+        console.error('Error al eliminar', err);
+      }
+    })
+  }
 }

@@ -43,6 +43,7 @@ form .form-group {
     flex-direction: column;
     gap: 5px;
     margin-bottom: 15px;
+    color: #90CF8E;
 }
 
 .form-group input{
@@ -55,4 +56,11 @@ form .form-group {
     border-bottom-width: 2px;
     transition: all 0.3s ease;
     background-color: #D5F5D2;
+}
+
+button{
+    color: #90CF8E;
+    background-color: #D5F5D2;
+    border-color: #90CF8E;
+    border-radius: 5px;
 }

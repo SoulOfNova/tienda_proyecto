@@ -53,6 +53,7 @@
       <th>Precio</th>
       <th>Stock</th>
       <th>Categoria</th>
+      <th>Acciones</th>
     </tr>
 @for (p of productos(); track p.idProductos) {
 
@@ -62,6 +63,11 @@
       <td>{{ p.precio }}</td>
       <td>{{ p.stockDisponible }}</td>
       <td>{{ p.categoria }}</td>
+      <td>
+        <button type="button" (click)="borrarProducto(p.idProductos)">
+          Eliminar
+        </button>
+      </td>
     </tbody>
     
   } @empty {
