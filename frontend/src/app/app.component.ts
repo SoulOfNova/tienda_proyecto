@@ -15,6 +15,10 @@ export class AppComponent implements OnInit {
 
   productos = signal<Producto[]>([]);
 
+  imagenPreview = signal<string | null>(null);
+  arrastrando = signal(false);
+  archivoSeleccionado: File | null = null;
+
   nuevoProducto: Producto = {
     nombrePeluche: '',
     categoria: '',
@@ -70,5 +74,48 @@ export class AppComponent implements OnInit {
         console.error('Error al eliminar', err);
       }
     })
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.arrastrando.set(true);
+  }
+
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    this.arrastrando.set(false);
+  }
+
+  onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.arrastrando.set(false);
+
+    const archivo = event.dataTransfer?.files[0];
+    if (archivo) {
+      this.procesarImagen(archivo);
+    }
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    if (archivo) {
+      this.procesarImagen(archivo);
+    }
+  }
+
+  private procesarImagen(archivo: File): void {
+    if (!archivo.type.startsWith('image/')) {
+      alert('Por favor selecciona un archivo de imagen.');
+      return;
+    }
+
+    this.archivoSeleccionado = archivo;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.imagenPreview.set(reader.result as string);
+    };
+    reader.readAsDataURL(archivo);
   }
 }

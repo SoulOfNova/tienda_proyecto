@@ -66,27 +66,25 @@ button{
 }
 
 .izquierda {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
 }
 
 .box {
-  border: 3px solid #666;
-  background-color: #ddd;
-  border-radius: .5em;
-  padding: 10px;
-  cursor: move;
-}.container {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-}
-
-.box {
-  border: 3px solid #666;
-  background-color: #ddd;
-  border-radius: .5em;
-  padding: 10px;
-  cursor: move;
+  width: 100%;
+  max-width: 300px;
+  height: 260px;
+  border: 2px dashed #90CF8E;
+  background-color: #D5F5D2;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #90CF8E;
+  cursor: pointer;
 }
