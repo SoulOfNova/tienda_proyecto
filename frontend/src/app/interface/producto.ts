@@ -6,4 +6,5 @@ export interface Producto {
   stockDisponible: number;
   largo: string;
   ancho: string;
+  imagenUrl?: string;
 }

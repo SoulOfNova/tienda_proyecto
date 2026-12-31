@@ -68,6 +68,7 @@
 <div class = "container">
   <table>
     <tr>
+      <th>Foto</th>
       <th>ID</th>
       <th>Nombre</th>
       <th>Precio</th>
@@ -78,6 +79,13 @@
 @for (p of productos(); track p.idProductos) {
 
     <tbody>
+      <td>
+        @if (p.imagenUrl) {
+          <img [src]="'http://localhost:8080' + p.imagenUrl" alt="{{ p.nombrePeluche }}" class="miniatura">
+        } @else {
+          <span>Sin foto</span>
+        }
+      </td>
       <td>{{ p.idProductos }}</td>
       <td>{{ p.nombrePeluche }}</td>
       <td>{{ p.precio }}</td>

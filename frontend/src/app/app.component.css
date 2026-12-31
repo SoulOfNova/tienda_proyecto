@@ -88,3 +88,11 @@ button{
   color: #90CF8E;
   cursor: pointer;
 }
+
+.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #90CF8E;
+}

@@ -34,4 +34,11 @@ export class ProductoService {
     eliminarProducto(id: number): Observable<void>{
         return this.http.delete<void>(`${this.apiUrl}/${id}`);
     }
+
+    subirImagen(id: number, archivo: File): Observable<Producto> {
+        const formData = new FormData();
+        formData.append('archivo', archivo); 
+
+        return this.http.post<Producto>(`${this.apiUrl}/${id}/imagen`, formData);
+    }
 }

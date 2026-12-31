@@ -28,30 +28,11 @@ export class AppComponent implements OnInit {
     ancho: ''
   };
 
-  guardarProducto(): void{
-    this.productoService.crearProducto(this.nuevoProducto).subscribe({
-      next:() =>{
-
-        this.cargarProductos();
-        this.nuevoProducto = {
-          nombrePeluche: '',
-          categoria: '',
-          precio: 0,
-          stockDisponible: 0,
-          largo: '',
-          ancho: ''
-        };
-      },
-      error: (err) => console.error('Error al crear producto', err)
-    });
-  }
-
   ngOnInit(): void {
     this.cargarProductos();
   }
 
   cargarProductos(): void {
-
     this.productoService.listarProductos().subscribe({
       next: (datos) => {
         this.productos.set(datos);
@@ -62,18 +43,54 @@ export class AppComponent implements OnInit {
     });
   }
 
-  borrarProducto(id?: number):void{
-    if(!id || !confirm('¿Seguro que quieres eliminar este peluche?')) return;
+  guardarProducto(): void {
+    this.productoService.crearProducto(this.nuevoProducto).subscribe({
+      next: (productoGuardado) => {
+        // Si hay una foto seleccionada y el backend devolvió el ID, la subimos
+        if (this.archivoSeleccionado && productoGuardado.idProductos) {
+          this.productoService.subirImagen(productoGuardado.idProductos, this.archivoSeleccionado).subscribe({
+            next: () => {
+              this.finalizarGuardado();
+            },
+            error: (err) => {
+              console.error('Error al subir imagen:', err);
+              this.finalizarGuardado();
+            }
+          });
+        } else {
+          this.finalizarGuardado();
+        }
+      },
+      error: (err) => console.error('Error al crear producto', err)
+    });
+  }
+
+  private finalizarGuardado(): void {
+    this.cargarProductos();
+    this.nuevoProducto = {
+      nombrePeluche: '',
+      categoria: '',
+      precio: 0,
+      stockDisponible: 0,
+      largo: '',
+      ancho: ''
+    };
+    this.imagenPreview.set(null);
+    this.archivoSeleccionado = null;
+  }
+
+  borrarProducto(id?: number): void {
+    if (!id || !confirm('¿Seguro que quieres eliminar este peluche?')) return;
 
     this.productoService.eliminarProducto(id).subscribe({
       next: () => {
         this.cargarProductos();
       },
       error: (err) => {
-        alert('No se puede eliminar el producto por estar asociado a un pedido.')
+        alert('No se puede eliminar el producto por estar asociado a un pedido.');
         console.error('Error al eliminar', err);
       }
-    })
+    });
   }
 
   onDragOver(event: DragEvent): void {

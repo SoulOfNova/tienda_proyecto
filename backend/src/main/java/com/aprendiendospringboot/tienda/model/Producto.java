@@ -51,19 +51,24 @@ public class Producto {
     @Column(name = "ancho", length = 30, nullable = false)
     private String ancho;
 
+    @Column(name = "imagen_url")
+    private String imagenUrl;
+
     /*<-- Constructor Vacio obligatorio para JPA -->*/
     public Producto() {
     }
 
     /*<-- Constructor con parametros --> */
-    public Producto(String ancho, String categoria, Integer idProductos, String largo, String nombrePeluche, BigDecimal precio, Integer stockDisponible) {
-        this.ancho = ancho;
-        this.categoria = categoria;
-        this.idProductos = idProductos;
-        this.largo = largo;
-        this.nombrePeluche = nombrePeluche;
-        this.precio = precio;
-        this.stockDisponible = stockDisponible;
+    public Producto(Integer idProductos, String nombrePeluche, BigDecimal precio, Integer stockDisponible,
+        String categoria, String largo, String ancho, String imagenUrl) {
+            this.idProductos = idProductos;
+            this.nombrePeluche = nombrePeluche;
+            this.precio = precio;
+            this.stockDisponible = stockDisponible;
+            this.categoria = categoria;
+            this.largo = largo;
+            this.ancho = ancho;
+            this.imagenUrl = imagenUrl;
     }
 
     /*<-- Getters y Setters --> */
@@ -88,4 +93,6 @@ public class Producto {
     public String getAncho() { return ancho; }
     public void setAncho(String ancho) { this.ancho = ancho; }
 
+    public String getImagenUrl() { return imagenUrl; }
+    public void setImagenUrl(String imagenUrl) { this.imagenUrl = imagenUrl; }
 }
